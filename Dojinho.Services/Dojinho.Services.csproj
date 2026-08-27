@@ -17,4 +17,8 @@
     <ProjectReference Include="..\Dojinho.Domain\Dojinho.Domain.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="BaseCliente\Estrategias\" />
+  </ItemGroup>
+
 </Project>
