@@ -2,6 +2,7 @@
 using Dojinho.Domain;
 using Dojinho.Domain.BaseCliente;
 using Dojinho.Domain.FitcarAutorizador;
+using Dojinho.Domain.Helpers;
 using Dojinho.Domain.Icode;
 using Dojinho.Services.BaseCliente;
 using Dojinho.Services.Interfaces.BaseCliente;
@@ -97,7 +98,7 @@ namespace Dojinho.Testes
             var condutor = new Condutor
             {
                 status = true,
-                Senha = CondutorService.GetMD5Hash("123")
+                Senha = SenhaHelper.GetMD5Hash("123")
             };
 
             var requisicao = new Requisicao
@@ -128,7 +129,7 @@ namespace Dojinho.Testes
 
             var requisicao = new Requisicao
             {
-                Senha = CondutorService.GetMD5Hash("4321"),
+                Senha = SenhaHelper.GetMD5Hash("4321"),
                 DescricaoEntrada = "TEF",
                 ModoEntrada = ModoEntrada.TEF
             };
@@ -149,12 +150,12 @@ namespace Dojinho.Testes
             var condutor = new Condutor
             {
                 status = true,
-                Senha = CondutorService.GetMD5Hash("123")
+                Senha = SenhaHelper.GetMD5Hash("123")
             };
 
             var requisicao = new Requisicao
             {
-                Senha = CondutorService.GetMD5Hash("4321"),
+                Senha = SenhaHelper.GetMD5Hash("4321"),
                 DescricaoEntrada = "TEF",
                 ModoEntrada = ModoEntrada.TEF
             };
@@ -271,7 +272,7 @@ namespace Dojinho.Testes
             var condutor = new Condutor
             {
                 status = true,
-                Senha = CondutorService.GetMD5Hash("123"),
+                Senha = SenhaHelper.GetMD5Hash("123"),
                 IntervaloAbastecimento = 10,
                 UltimoAbastecimento = 5
             };
@@ -303,7 +304,7 @@ namespace Dojinho.Testes
             var condutor = new Condutor
             {
                 status = true,
-                Senha = CondutorService.GetMD5Hash("123"),
+                Senha = SenhaHelper.GetMD5Hash("123"),
                 ValidadeCNH = DateTime.Today.AddDays(-10),
                 ToleranciaCnhVencida = 0,
                 tipoRestricaoValidadeCnh = true
@@ -341,7 +342,7 @@ namespace Dojinho.Testes
 
             var permissao = new PermissaoXCliente();
 
-            var resultado = _service.VerificaCNHCondutor(condutor, permissao, _bancoCliente, new Requisicao());
+            var resultado = _service.VerificaCNHCondutor(condutor, permissao, new Requisicao());
 
             Assert.AreEqual(ERetorno.CNHVencida, resultado);
         }
